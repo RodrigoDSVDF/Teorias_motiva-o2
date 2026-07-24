@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador EMBRATUR 2026 - Teorias da Motivação</title>
+    <!-- Tailwind CSS para um design elegante e moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-purple-800 via-violet-700 to-indigo-950 text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <!-- SVG representativo de Psicologia / Motivação / Mente -->
+                <svg class="w-8 h-8 text-purple-300 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.17 19.58 10.53 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm1-9h-2v3H8v2h3v3h2v-3h3v-2h-3V9z"/>
+                </svg>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight">EMBRATUR Concurso 2026</h1>
+                    <p class="text-xs text-purple-200">Especialista: Teorias da Motivação Humana</p>
+                </div>
+            </div>
+            <div id="top-score-container" class="hidden md:flex items-center space-x-2 bg-purple-900/50 px-3 py-1 rounded-full text-sm">
+                <span class="text-purple-200">Progresso:</span>
+                <span id="top-score" class="font-bold text-yellow-300">0/20</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8">
+        
+        <!-- Tela de Boas-Vindas / Início -->
+        <div id="start-screen" class="bg-white rounded-2xl shadow-xl p-8 border border-slate-100 text-center space-y-6">
+            <div class="max-w-md mx-auto space-y-4">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto text-purple-600">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Simulador de Teorias da Motivação</h2>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Estude de forma tática as duas grandes famílias de teorias motivacionais: as de <strong>Conteúdo</strong> (o que move o indivíduo) e as de <strong>Processo</strong> (como o comportamento é direcionado).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto pt-4 text-left">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-150">
+                    <span class="text-xs font-bold text-purple-600 tracking-wider uppercase block mb-1">Teorias de Conteúdo</span>
+                    <span class="text-sm font-semibold text-slate-800 block">Foco nas Necessidades</span>
+                    <span class="text-xs text-slate-500">Maslow, Alderfer (ERC), Herzberg (Dois Fatores) e McClelland.</span>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-150">
+                    <span class="text-xs font-bold text-indigo-600 tracking-wider uppercase block mb-1">Teorias de Processo</span>
+                    <span class="text-sm font-semibold text-slate-800 block">Foco na Cognição</span>
+                    <span class="text-xs text-slate-500">Vroom (Expectativa), Adams (Equidade), Weiner (Atribuição) e McGregor (Teorias X/Y).</span>
+                </div>
+            </div>
+
+            <button id="btn-start" class="inline-flex items-center justify-center px-8 py-3.5 border border-transparent text-base font-bold rounded-xl text-white bg-purple-600 hover:bg-purple-700 shadow-md transform hover:-translate-y-0.5 transition duration-150 w-full max-w-xs">
+                Iniciar Simulado de Motivação
+            </button>
+        </div>
+
+        <!-- Tela de Questões (Simulador Ativo) -->
+        <div id="quiz-screen" class="hidden space-y-6">
+            <!-- Barra de Progresso e Stats -->
+            <div class="bg-white rounded-xl shadow-sm p-4 border border-slate-100 flex flex-col space-y-3 sm:space-y-0 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center space-x-3">
+                    <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full uppercase tracking-wider" id="topic-badge">
+                        Família de Teoria
+                    </span>
+                    <span class="text-sm text-slate-500 font-medium" id="question-progress">
+                        Questão 1 de 20
+                    </span>
+                </div>
+                <div class="flex items-center space-x-2 w-full sm:w-1/3">
+                    <div class="bg-slate-100 h-2 rounded-full w-full overflow-hidden">
+                        <div id="progress-bar" class="bg-purple-600 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                    <span class="text-xs text-slate-500 font-bold" id="progress-percent">0%</span>
+                </div>
+            </div>
+
+            <!-- Card da Questão -->
+            <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 border border-slate-100 space-y-6">
+                <!-- Enunciado -->
+                <div class="space-y-2">
+                    <p id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                        Carregando enunciado de motivação...
+                    </p>
+                </div>
+
+                <!-- Alternativas -->
+                <div class="space-y-3" id="alternatives-container">
+                    <!-- Gerado dinamicamente -->
+                </div>
+
+                <!-- Justificativa (Aparece após responder) -->
+                <div id="explanation-container" class="hidden bg-slate-50 border rounded-xl p-5 space-y-2 transform transition duration-300">
+                    <div class="flex items-center space-x-2">
+                        <span id="feedback-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold">Feedback</span>
+                        <span class="text-sm font-semibold text-slate-700">Gabarito Comentado:</span>
+                    </div>
+                    <p id="explanation-text" class="text-sm text-slate-600 leading-relaxed">
+                        Fundamentação teórica...
+                    </p>
+                </div>
+
+                <!-- Ações -->
+                <div class="flex justify-end pt-2">
+                    <button id="btn-next" class="hidden inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-bold rounded-lg text-white bg-purple-600 hover:bg-purple-700 shadow-sm transition duration-150">
+                        Avançar
+                        <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Resultados (Fim do Quiz) -->
+        <div id="result-screen" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-xl p-8 border border-slate-100 text-center space-y-6">
+                <div class="max-w-md mx-auto space-y-3">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto text-purple-600">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Diagnóstico de Motivação Concluído!</h2>
+                    <p class="text-slate-500 text-sm">
+                        Análise de competências comportamentais para o edital EMBRATUR 2026.
+                    </p>
+                </div>
+
+                <!-- Pontuação Geral -->
+                <div class="bg-slate-50 border border-slate-150 rounded-2xl p-6 max-w-sm mx-auto">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Aproveitamento Geral</span>
+                    <span id="final-score-text" class="text-5xl font-extrabold text-purple-600 block">0/20</span>
+                    <span id="final-percent-text" class="text-sm text-slate-500 font-semibold block mt-1">0% de acertos</span>
+                </div>
+
+                <!-- Desempenho por Categoria -->
+                <div class="max-w-xl mx-auto space-y-4 text-left pt-4">
+                    <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Desempenho de Fixação:</h3>
+                    
+                    <div class="space-y-3">
+                        <!-- Conteúdo -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold text-slate-600">
+                                <span>Teorias de Conteúdo (Necessidades Internas)</span>
+                                <span id="cat-content-score">0/10</span>
+                            </div>
+                            <div class="bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div id="cat-content-bar" class="bg-purple-500 h-full w-0 transition-all duration-300"></div>
+                            </div>
+                        </div>
+
+                        <!-- Processo -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold text-slate-600">
+                                <span>Teorias de Processo (Mecanismo Cognitivo)</span>
+                                <span id="cat-process-score">0/10</span>
+                            </div>
+                            <div class="bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div id="cat-process-bar" class="bg-indigo-500 h-full w-0 transition-all duration-300"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações do final -->
+                <div class="flex flex-col sm:flex-row justify-center gap-3 pt-6 max-w-md mx-auto">
+                    <button id="btn-restart" class="w-full inline-flex items-center justify-center px-6 py-3 border border-slate-200 text-sm font-bold rounded-xl text-slate-700 bg-white hover:bg-slate-50 hover:border-slate-300 shadow-sm transition duration-150">
+                        Refazer Simulado
+                    </button>
+                    <button id="btn-share" class="w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-bold rounded-xl text-white bg-purple-600 hover:bg-purple-700 shadow-md transition duration-150">
+                        Copiar Resultado
+                    </button>
+                </div>
+            </div>
+
+            <!-- Revisão das Questões -->
+            <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 border border-slate-100 space-y-4">
+                <h3 class="text-base font-bold text-slate-800 uppercase tracking-wider mb-2">Revisão Completa de Motivação:</h3>
+                <div class="divide-y divide-slate-100" id="review-questions-container">
+                    <!-- Gerado por JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-xs">
+        <div class="max-w-4xl mx-auto px-4">
+            <p>© 2026 Concurso EMBRATUR. Inteligência Comportamental & Desenvolvimento Organizacional.</p>
+        </div>
+    </footer>
+
+    <!-- Banco de Dados das Questões de Motivação -->
+    <script>
+        const quizData = [
+            {
+                topic: "Teorias de Conteúdo",
+                question: "De acordo com a teoria da Hierarquia das Necessidades de Maslow, qual das seguintes premissas descreve a lógica de transição motivacional entre os níveis da pirâmide?",
+                options: [
+                    "O indivíduo pode focar em necessidades de autorrealização mesmo sem ter atendido às suas necessidades fisiológicas primárias.",
+                    "As necessidades de um nível superior só passam a atuar como fonte motivadora ativa quando as necessidades do nível imediatamente inferior estiverem substancialmente satisfeitas.",
+                    "Se uma necessidade superior for frustrada, o indivíduo retrocede imediatamente para o nível mais básico de forma permanente.",
+                    "O salário e as condições de trabalho pertencem ao nível mais elevado da pirâmide motivacional.",
+                    "As necessidades sociais e de estima se anulam mutuamente quando o trabalhador ingressa em um novo ambiente organizacional."
+                ],
+                correctIndex: 1,
+                explanation: "Para Maslow, a motivação é estritamente sequencial e rígida: o indivíduo busca satisfazer suas necessidades de forma ascendente. Uma necessidade de nível superior só surge como fator ativo de motivação quando o nível imediatamente inferior estiver minimamente atendido."
+            },
+            {
+                topic: "Teorias de Conteúdo",
+                question: "A Teoria dos Dois Fatores de Frederick Herzberg divide as variáveis organizacionais em fatores higiênicos e fatores motivacionais. Qual das alternativas a seguir classifica corretamente um fator puramente motivacional?",
+                options: [
+                    "O aumento do salário base garantido no acordo coletivo de trabalho.",
+                    "A oferta de um ambiente físico de trabalho limpo, silencioso e com cadeiras ergonômicas.",
+                    "O enriquecimento de tarefas e o aumento de responsabilidade atribuídos ao cargo de analista.",
+                    "As políticas internas de benefícios e plano de saúde corporativo.",
+                    "O estilo de supervisão técnica direta adotado pelo gestor da equipe."
+                ],
+                correctIndex: 2,
+                explanation: "O enriquecimento do cargo, o reconhecimento, a responsabilidade e o próprio crescimento profissional são fatores motivacionais (intrínsecos/de conteúdo). Variáveis como salário, ambiente de trabalho, benefícios e supervisão são fatores higiênicos (extrínsecos)."
+            },
+            {
+                topic: "Teorias de Conteúdo",
+                question: "Se a EMBRATUR melhorar consideravelmente as políticas de segurança física e fornecer um excelente pacote de benefícios adicionais aos seus funcionários, o que acontecerá, de acordo com a Teoria de Herzberg?",
+                options: [
+                    "Os funcionários ficarão extremamente satisfeitos e altamente motivados a produzir mais.",
+                    "Ocorrerá uma eliminação temporária da insatisfação, mas isso não gerará satisfação nem motivação real de longo prazo.",
+                    "Os funcionários se sentirão automaticamente no nível de autorrealização da pirâmide motivacional.",
+                    "Os fatores motivacionais serão desativados permanentemente em função do excesso higiênico.",
+                    "Haverá um aumento da iniquidade percebida devido à alteração de insumos do processo."
+                ],
+                correctIndex: 1,
+                explanation: "Para Herzberg, a satisfação e a insatisfação são dimensões independentes. Os fatores higiênicos apenas evitam a insatisfação (geram não-insatisfação, neutralidade). Para motivar, é preciso aplicar fatores motivacionais, que dizem respeito ao conteúdo do trabalho."
+            },
+            {
+                topic: "Teorias de Conteúdo",
+                question: "Clayton Alderfer propôs a Teoria ERC (Existência, Relacionamento e Crescimento) como uma alternativa flexibilizada à teoria de Maslow. Qual é a principal diferença conceitual da Teoria ERC em relação ao modelo de Maslow?",
+                options: [
+                    "A inclusão do fator higiênico como a base de todas as necessidades humanas.",
+                    "O princípio de 'Frustração-Regressão', que admite que uma pessoa frustrada ao tentar obter crescimento pode demandar mais necessidades de relacionamento.",
+                    "A premissa de que a motivação humana é determinada exclusivamente por impulsos financeiros externos.",
+                    "A redução dos níveis motivacionais a apenas duas famílias rígidas de comportamento biológico.",
+                    "A exclusão total de necessidades sociais nas interações de equipes virtuais."
+                ],
+                correctIndex: 1,
+                explanation: "Diferente da rigidez sequencial de Maslow, a Teoria ERC de Alderfer postula o princípio de 'Frustração-Regressão': quando uma necessidade de nível superior é bloqueada/frustrada, o indivíduo tende a focar sua motivação na ampliação das necessidades de níveis inferiores."
+            },
+            {
+                topic: "Teorias de Conteúdo",
+                question: "De acordo com David McClelland, os indivíduos adquirem e desenvolvem três necessidades básicas ao longo de sua vida social. A preferência por trabalhar com metas desafiadoras de risco moderado, onde o sucesso dependa do esforço pessoal e que ofereçam feedback rápido do desempenho, caracteriza a necessidade de:",
+                options: [
+                    "Afiliação.",
+                    "Poder.",
+                    "Realização.",
+                    "Existência.",
+                    "Equidade."
+                ],
+                correctIndex: 2,
+                explanation: "Pessoas com alta necessidade de Realização (Achievement) buscam o sucesso pessoal através do próprio esforço, preferindo metas realistas mas desafiadoras (risco moderado), assumindo responsabilidade direta pelos resultados e exigindo feedback constante de sua performance."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "A Teoria da Expectativa de Victor Vroom é uma teoria de processo baseada na escolha racional. Ela propõe que a força da motivação ($M$) é o produto de três fatores: Expectância ($E$), Instrumentalidade ($I$) e Valência ($V$). O que representa a 'Instrumentalidade' nesse cálculo mental?",
+                options: [
+                    "A crença do indivíduo de que o seu esforço pessoal resultará no cumprimento adequado das metas de desempenho.",
+                    "O valor de atração pessoal, positivo ou negativo, que o trabalhador atribui à recompensa final prometida.",
+                    "A crença de que o alcance do desempenho esperado (meta) será o caminho/instrumento para obter a recompensa prometida.",
+                    "O grau de controle mecânico e tecnológico que o gerente exerce sobre a linha de produção.",
+                    "A comparação social entre as recompensas recebidas pelo funcionário e o esforço aplicado por seus colegas de setor."
+                ],
+                correctIndex: 2,
+                explanation: "A Instrumentalidade (I) é a percepção de correlação entre desempenho e recompensa: 'Se eu atingir o nível de desempenho exigido, a organização realmente me entregará a recompensa prometida?'."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "Considerando que a fórmula da motivação de Vroom é multiplicativa ($M = E \\times I \\times V$), o que acontece com a motivação final de um analista se ele desejar profundamente a recompensa (Valência positiva alta), souber que o seu esforço leva ao desempenho (Expectância alta), mas tiver certeza de que a empresa nunca cumpre o prometido (Instrumentalidade igual a zero)?",
+                options: [
+                    "A motivação será máxima porque as duas primeiras variáveis são altas.",
+                    "A motivação será moderada, pois a valência compensa a falha instrumental.",
+                    "A motivação será nula (igual a zero), pois basta que uma das variáveis seja zero para anular o produto motivacional.",
+                    "O trabalhador adotará o estilo da Teoria Y para contornar a ausência de recompensas.",
+                    "A iniquidade resultará na diminuição imediata dos fatores higiênicos corporativos."
+                ],
+                correctIndex: 2,
+                explanation: "Por ser um modelo estritamente multiplicativo, se qualquer um dos três pilares (Expectância, Instrumentalidade ou Valência) for nulo (zero), o resultado final da motivação será matematicamente igual a zero."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "A Teoria da Equidade de J. Stacy Adams descreve que as pessoas são motivadas a buscar a justiça nas relações de trabalho. O sentimento de iniquidade surge na mente do trabalhador quando ele:",
+                options: [
+                    "Recebe um salário baixo que não satisfaz as necessidades básicas de Maslow.",
+                    "Percebe que a razão entre as suas contribuições e os seus resultados é diferente da razão de contribuições e resultados de um colega comparável.",
+                    "É submetido a uma liderança que assume os preceitos da Teoria Y de McGregor.",
+                    "Não atinge o nível de autorrealização prometido pelo plano estratégico institucional.",
+                    "Percebe que os fatores higiênicos do cargo são alterados de forma impositiva."
+                ],
+                correctIndex: 1,
+                explanation: "A iniquidade é um processo de comparação social: o indivíduo compara a razão do que ele entrega (esforço, tempo) sobre o que recebe (salário, status) com a mesma razão calculada para seus pares de trabalho. Se houver desigualdade percebida, gera-se a tensão da iniquidade."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "Se um funcionário da EMBRATUR perceber uma iniquidade negativa (sentir que está trabalhando mais que um colega, mas recebendo menos ou o mesmo que ele), qual comportamento é previsto pela Teoria da Equidade de Adams para reestabelecer o equilíbrio?",
+                options: [
+                    "Aumentar espontaneamente seu esforço para se destacar ainda mais.",
+                    "Diminuir seu esforço individual, distorcer cognitivamente sua percepção ou até mesmo pedir demissão.",
+                    "Exigir a transição imediata do projeto preditivo para um framework ágil.",
+                    "Solicitar que o comitê aplique o princípio da Gestão por Exceção do PRINCE2.",
+                    "Adotar de forma consciente as premissas comportamentais da Teoria X."
+                ],
+                correctIndex: 1,
+                explanation: "Para reduzir a tensão psicológica gerada pela iniquidade, o trabalhador pode agir sobre os seus insumos (diminuir o esforço), distorcer a percepção sobre as tarefas do outro, tentar mudar os resultados (pedir aumento) ou abandonar o cargo."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "Douglas McGregor formulou as Teorias X e Y para contrastar visões opostas sobre a natureza humana. O gestor que orienta sua liderança estritamente pelas premissas da Teoria X acredita que os colaboradores:",
+                options: [
+                    "Acham o trabalho tão natural quanto o lazer e buscam espontaneamente o autodesenvolvimento.",
+                    "São naturalmente preguiçosos, evitam o trabalho sempre que possível e necessitam de controle rígido e coação para produzir.",
+                    "São criativos e altamente capazes de tomar decisões complexas de forma participativa.",
+                    "Buscam assumir responsabilidades adicionais quando as metas são desafiadoras.",
+                    "São motivados exclusivamente pela necessidade de afiliação e cooperação."
+                ],
+                correctIndex: 3,
+                explanation: "A Teoria X reflete uma visão tradicional e pessimista do ser humano no trabalho: as pessoas são preguiçosas, sem ambição, evitam o trabalho, são resistentes a mudanças e, por isso, necessitam de controle rigoroso e coação para atingirem as metas."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "Qual das seguintes estratégias de liderança é compatível e recomendada para um gestor que baseia sua abordagem de gerenciamento de equipes na Teoria Y de McGregor?",
+                options: [
+                    "Aplicação de fiscalização cerrada de horário, microgerenciamento e ameaça constante de punições.",
+                    "Descentralização de autoridade, enriquecimento do trabalho, delegação de autonomia e gestão participativa.",
+                    "Centralização rígida de decisões estratégicas e limitação total da comunicação vertical.",
+                    "Tratamento dos funcionários como meras extensões das máquinas de produção linear.",
+                    "Foco exclusivo em fatores higiênicos de subsistência biológica básica."
+                ],
+                correctIndex: 1,
+                explanation: "Como a Teoria Y assume que o ser humano é naturalmente ativo, criativo e motivado se colocado em condições ideais, o estilo de gestão recomendado foca na delegação, enriquecimento do cargo, autonomia e descentralização decisória."
+            },
+            {
+                topic: "Teorias de Conteúdo",
+                question: "McClelland propõe a necessidade de 'Afiliação'. Funcionários com alta pontuação nessa dimensão motivacional demonstram forte preferência por:",
+                options: [
+                    "Influenciar e controlar os comportamentos dos outros de forma direta.",
+                    "Alcançar o topo da hierarquia por meio do individualismo de metas e prestígio social.",
+                    "Estabelecer relações interpessoais amigáveis, harmônicas, buscando aceitação social e cooperação.",
+                    "Trabalhar em silêncio absoluto sem qualquer tipo de feedback operacional de seus pares.",
+                    "Gerenciar projetos de infraestrutura através do modelo tradicional cascata."
+                ],
+                correctIndex: 2,
+                explanation: "A necessidade de Afiliação (Affiliation) reflete o desejo de ser querido e aceito pelos outros, priorizando relações harmônicas, trabalho em equipe colaborativo e evitando conflitos interpessoais diretos no ambiente."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "No Modelo de Características do Trabalho de Hackman & Oldham, o desenho das tarefas de um cargo influencia os estados psicológicos críticos dos funcionários. Qual dimensão refere-se à possibilidade de o trabalhador realizar uma tarefa completa do início ao fim com um resultado tangível?",
+                options: [
+                    "Variedade de Habilidades.",
+                    "Identidade da Tarefa.",
+                    "Significado da Tarefa.",
+                    "Autonomia funcional.",
+                    "Feedback contínuo."
+                ],
+                correctIndex: 1,
+                explanation: "A Identidade da Tarefa é o grau em que o trabalho requer a execução de uma peça de trabalho completa, de forma que o trabalhador consiga identificar e visualizar um resultado tangível de ponta a ponta (identificar seu início, meio e fim)."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "De acordo com Hackman & Oldham, a dimensão de 'Autonomia' no desenho do cargo está diretamente relacionada a qual estado psicológico crítico no colaborador?",
+                options: [
+                    "Significado percebido do trabalho.",
+                    "Responsabilidade percebida pelos resultados do trabalho.",
+                    "Conhecimento dos resultados reais das atividades de trabalho.",
+                    "Satisfação imediata com os fatores higiênicos de remuneração.",
+                    "Surgimento de conflito entre os papéis de Product Owner e Scrum Master."
+                ],
+                correctIndex: 1,
+                explanation: "A Autonomia confere independência e liberdade para planejar e executar as atividades. O estado psicológico crítico gerado por ela é a percepção de Responsabilidade direta e pessoal sobre os resultados obtidos por meio de suas decisões."
+            },
+            {
+                topic: "Teorias de Conteúdo",
+                question: "Dentro da Pirâmide das Necessidades de Maslow, a busca por estabilidade no emprego, proteção contra riscos do ambiente, planos de previdência e regras claras de funcionamento institucional enquadram-se na categoria de necessidades de:",
+                options: [
+                    "Estima.",
+                    "Fisiologia.",
+                    "Segurança.",
+                    "Social.",
+                    "Autorrealização."
+                ],
+                correctIndex: 2,
+                explanation: "As necessidades de Segurança representam a busca por proteção contra perigos, ameaças físicas ou emocionais, bem como a garantia de estabilidade econômica, previsibilidade e ordem no ambiente do indivíduo."
+            },
+            {
+                topic: "Teorias de Conteúdo",
+                question: "Um gestor da EMBRATUR percebe que seus funcionários estão com baixa motivação. Ele decide aplicar a Teoria de McClelland. Para motivar um colaborador que possui um perfil fortemente voltado para a necessidade de 'Poder', o gestor deve:",
+                options: [
+                    "Colocá-lo em uma atividade isolada onde ele não dependa do comportamento de mais ninguém.",
+                    "Atribuir-lhe a liderança de um comitê importante ou a responsabilidade de influenciar e coordenar as ações de outros.",
+                    "Garantir que ele participe de rituais puramente sociais e de confraternização corporativa.",
+                    "Aumentar o valor dos fatores higiênicos baseados em alimentação e transporte.",
+                    "Oferecer tarefas repetitivas de risco extremamente baixo que não gerem concorrência."
+                ],
+                correctIndex: 1,
+                explanation: "A necessidade de Poder (Power) é o desejo de influenciar, orientar e ter impacto sobre o comportamento de outras pessoas, além de obter prestígio social. Dar liderança ou responsabilidade de coordenação é ideal para perfis de poder."
+            },
+            {
+                topic: "Teorias de Conteúdo",
+                question: "Maslow dividia as necessidades de Estima em dois aspectos principais: estima interna e estima externa. Qual das alternativas a seguir ilustra a necessidade de estima interna?",
+                options: [
+                    "Reconhecimento formal por parte da diretoria diante dos colegas de trabalho.",
+                    "Status social, prestígio e recebimento de prêmios de visibilidade pública.",
+                    "Autoconfiança, independência pessoal, sentimentos de competência e valor próprio.",
+                    "Condições físicas seguras no ambiente de trabalho.",
+                    "Metas desafiadoras delegadas pelo Product Owner na Sprint."
+                ],
+                correctIndex: 2,
+                explanation: "A estima interna refere-se à autoavaliação do indivíduo: sua autoconfiança, autovalorização, sentimentos de competência e independência pessoal. A estima externa relaciona-se ao reconhecimento de terceiros: prestígio, reputação, status e atenção."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "A Teoria da Atribuição de Bernard Weiner investiga as explicações causais que as pessoas dão para seus sucessos ou fracassos. Segundo Weiner, o indivíduo analisa as causas sob três dimensões fundamentais. Quais são elas?",
+                options: [
+                    "Expectância, Instrumentalidade e Valência.",
+                    "Gravidade, Urgência e Tendência.",
+                    "Locus de causalidade (interno/externo), Estabilidade (estável/instável) e Controlabilidade (controlável/incontrolável).",
+                    "Necessidades Fisiológicas, Sociais e de Autorrealização.",
+                    "Método, Mão de Obra e Máquina."
+                ],
+                correctIndex: 2,
+                explanation: "A Teoria da Atribuição de Weiner estrutura-se em: Locus (se a causa é atribuída ao próprio sujeito ou ao ambiente), Estabilidade (se a causa varia ao longo do tempo ou é permanente) e Controlabilidade (se o sujeito tem capacidade de controlar a causa ou não)."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "Se um candidato for reprovado no concurso da EMBRATUR e atribuir o seu fracasso à 'falta de sorte' ou à 'extrema dificuldade injusta da prova', segundo Weiner, ele está localizando a causa de forma:",
+                options: [
+                    "Interna, Estável e Controlável.",
+                    "Exclusivamente Interna, Instável e Incontrolável.",
+                    "Externa, Instável e Incontrolável (locus no ambiente).",
+                    "Como um fator puramente motivacional de Herzberg.",
+                    "Como um processo de iniquidade positiva de Adams."
+                ],
+                correctIndex: 2,
+                explanation: "Atribuir a falha à 'dificuldade da prova' ou 'falta de sorte' é colocar a causa no ambiente externo (locus externo), como um fator variável que ele não controla (instável e incontrolável)."
+            },
+            {
+                topic: "Teorias de Processo",
+                question: "No contexto da gestão pública, qual alternativa resume de forma estratégica a relevância prática de as lideranças conhecerem as Teorias da Motivação?",
+                options: [
+                    "Permite criar uma fôrma comportamental única que anula as diferenças individuais de todos os trabalhadores.",
+                    "Auxilia na escolha de estilos de liderança e no desenho de recompensas compatíveis com o perfil dos trabalhadores e o contexto organizacional.",
+                    "Serve estritamente para justificar demissões em massa de servidores estatutários.",
+                    "Garante que o gerente de projetos anule o papel do patrocinador do projeto.",
+                    "Torna obrigatório o uso do framework PRINCE2 em substituição completa aos processos Lean."
+                ],
+                correctIndex: 1,
+                explanation: "Não existe uma teoria motivacional universal que se aplique perfeitamente a todos em qualquer cenário. Conhecer as teorias ajuda os gestores a diagnosticarem os perfis individuais e adaptarem o desenho das tarefas, metas e sistemas de recompensa para maximizar o desempenho."
+            }
+        ];
+
+        // Estado do Jogo
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = []; 
+        let categoryScores = {
+            "Teorias de Conteúdo": { correct: 0, total: 0 },
+            "Teorias de Processo": { correct: 0, total: 0 }
+        };
+
+        // Elementos da DOM
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const btnStart = document.getElementById("btn-start");
+        const btnNext = document.getElementById("btn-next");
+        const btnRestart = document.getElementById("btn-restart");
+        const btnShare = document.getElementById("btn-share");
+
+        const topicBadge = document.getElementById("topic-badge");
+        const questionProgress = document.getElementById("question-progress");
+        const progressBar = document.getElementById("progress-bar");
+        const progressPercent = document.getElementById("progress-percent");
+        const questionText = document.getElementById("question-text");
+        const alternativesContainer = document.getElementById("alternatives-container");
+        const explanationContainer = document.getElementById("explanation-container");
+        const feedbackBadge = document.getElementById("feedback-badge");
+        const explanationText = document.getElementById("explanation-text");
+
+        const topScoreContainer = document.getElementById("top-score-container");
+        const topScore = document.getElementById("top-score");
+
+        const finalScoreText = document.getElementById("final-score-text");
+        const finalPercentText = document.getElementById("final-percent-text");
+        const catContentScore = document.getElementById("cat-content-score");
+        const catContentBar = document.getElementById("cat-content-bar");
+        const catProcessScore = document.getElementById("cat-process-score");
+        const catProcessBar = document.getElementById("cat-process-bar");
+        const reviewQuestionsContainer = document.getElementById("review-questions-container");
+
+        // Event Listeners
+        btnStart.addEventListener("click", startQuiz);
+        btnNext.addEventListener("click", nextQuestion);
+        btnRestart.addEventListener("click", restartQuiz);
+        btnShare.addEventListener("click", copyScoreToClipboard);
+
+        // Funções de Inicialização e Fluxo
+        function startQuiz() {
+            startScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+            topScoreContainer.classList.remove("hidden");
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            categoryScores = {
+                "Teorias de Conteúdo": { correct: 0, total: 0 },
+                "Teorias de Processo": { correct: 0, total: 0 }
+            };
+            updateTopScore();
+            loadQuestion();
+        }
+
+        function restartQuiz() {
+            resultScreen.classList.add("hidden");
+            startScreen.classList.remove("hidden");
+            topScoreContainer.classList.add("hidden");
+        }
+
+        function updateTopScore() {
+            topScore.innerText = `${score}/${quizData.length}`;
+        }
+
+        function loadQuestion() {
+            btnNext.classList.add("hidden");
+            explanationContainer.classList.add("hidden");
+            alternativesContainer.innerHTML = "";
+
+            const currentQuestion = quizData[currentQuestionIndex];
+
+            // Configurar badge e texto
+            topicBadge.innerText = currentQuestion.topic;
+            
+            if (currentQuestion.topic === "Teorias de Conteúdo") {
+                topicBadge.className = "text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full uppercase tracking-wider";
+            } else {
+                topicBadge.className = "text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full uppercase tracking-wider";
+            }
+
+            questionProgress.innerText = `Questão ${currentQuestionIndex + 1} de ${quizData.length}`;
+            
+            const percent = Math.round((currentQuestionIndex / quizData.length) * 100);
+            progressBar.style.width = `${percent}%`;
+            progressPercent.innerText = `${percent}%`;
+
+            questionText.innerText = currentQuestion.question;
+
+            const letters = ["A", "B", "C", "D", "E"];
+            currentQuestion.options.forEach((option, index) => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-purple-400 hover:bg-slate-50 transition duration-150 flex items-start space-x-3 group";
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full bg-slate-100 group-hover:bg-purple-100 group-hover:text-purple-600 text-slate-500 font-bold text-xs flex items-center justify-center transition-all">
+                        ${letters[index]}
+                    </span>
+                    <span class="text-sm font-medium text-slate-700 leading-tight">${option}</span>
+                `;
+                btn.addEventListener("click", () => selectAlternative(index));
+                alternativesContainer.appendChild(btn);
+            });
+        }
+
+        function selectAlternative(selectedIndex) {
+            const currentQuestion = quizData[currentQuestionIndex];
+            const correctIndex = currentQuestion.correctIndex;
+            const alternativesButtons = alternativesContainer.querySelectorAll("button");
+            const letters = ["A", "B", "C", "D", "E"];
+
+            alternativesButtons.forEach(btn => btn.disabled = true);
+
+            const isCorrect = selectedIndex === correctIndex;
+            
+            if (isCorrect) {
+                score++;
+                categoryScores[currentQuestion.topic].correct++;
+            }
+            categoryScores[currentQuestion.topic].total++;
+            updateTopScore();
+
+            userAnswers.push({
+                questionText: currentQuestion.question,
+                topic: currentQuestion.topic,
+                options: currentQuestion.options,
+                selectedIndex: selectedIndex,
+                correctIndex: correctIndex,
+                isCorrect: isCorrect,
+                explanation: currentQuestion.explanation
+            });
+
+            alternativesButtons.forEach((btn, idx) => {
+                const spanLetter = btn.querySelector("span:first-child");
+                if (idx === correctIndex) {
+                    btn.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/50 flex items-start space-x-3 transition duration-150";
+                    spanLetter.className = "flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500 text-white font-bold text-xs flex items-center justify-center";
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.className = "w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50/50 flex items-start space-x-3 transition duration-150";
+                    spanLetter.className = "flex-shrink-0 w-6 h-6 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center";
+                } else {
+                    btn.className = "w-full text-left p-4 rounded-xl border border-slate-150 bg-white opacity-50 flex items-start space-x-3 transition duration-150";
+                }
+            });
+
+            explanationContainer.classList.remove("hidden");
+            if (isCorrect) {
+                feedbackBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+                feedbackBadge.innerText = "Você acertou!";
+                explanationContainer.className = "bg-emerald-50/30 border border-emerald-150 rounded-xl p-5 space-y-2 transform transition duration-300";
+            } else {
+                feedbackBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+                feedbackBadge.innerText = `Gabarito: ${letters[correctIndex]}`;
+                explanationContainer.className = "bg-rose-50/30 border border-rose-150 rounded-xl p-5 space-y-2 transform transition duration-300";
+            }
+            explanationText.innerText = currentQuestion.explanation;
+
+            btnNext.classList.remove("hidden");
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+            topScoreContainer.classList.add("hidden");
+
+            finalScoreText.innerText = `${score}/${quizData.length}`;
+            const percent = Math.round((score / quizData.length) * 100);
+            finalPercentText.innerText = `${percent}% de acerto em Inteligência Comportamental`;
+
+            setupCategoryScore("Teorias de Conteúdo", catContentScore, catContentBar);
+            setupCategoryScore("Teorias de Processo", catProcessScore, catProcessBar);
+
+            generateReviewList();
+        }
+
+        function setupCategoryScore(categoryName, scoreElem, barElem) {
+            const cat = categoryScores[categoryName];
+            scoreElem.innerText = `${cat.correct}/${cat.total}`;
+            const catPercent = cat.total > 0 ? Math.round((cat.correct / cat.total) * 100) : 0;
+            barElem.style.width = `${catPercent}%`;
+        }
+
+        function generateReviewList() {
+            reviewQuestionsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D", "E"];
+
+            userAnswers.forEach((ans, index) => {
+                const questionDiv = document.createElement("div");
+                questionDiv.className = "py-6 space-y-3";
+                
+                let isCorrectHTML = ans.isCorrect
+                    ? `<span class="inline-flex items-center text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Acertou</span>`
+                    : `<span class="inline-flex items-center text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Errou</span>`;
+
+                questionDiv.innerHTML = `
+                    <div class="flex items-start justify-between space-x-2">
+                        <p class="text-sm font-bold text-slate-900 leading-tight">
+                            ${index + 1}. ${ans.questionText}
+                        </p>
+                        ${isCorrectHTML}
+                    </div>
+                    <div class="text-xs space-y-1 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <p class="text-slate-500">Sua escolha: <strong class="${ans.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${letters[ans.selectedIndex]} - ${ans.options[ans.selectedIndex]}</strong></p>
+                        <p class="text-slate-500">Alternativa Correta: <strong class="text-emerald-600">${letters[ans.correctIndex]} - ${ans.options[ans.correctIndex]}</strong></p>
+                        <p class="text-slate-600 mt-2 italic font-medium">"${ans.explanation}"</p>
+                    </div>
+                `;
+                reviewQuestionsContainer.appendChild(questionDiv);
+            });
+        }
+
+        function copyScoreToClipboard() {
+            const percent = Math.round((score / quizData.length) * 100);
+            const textToCopy = `Concluí o simulador avançado de Teorias da Motivação (EMBRATUR 2026) e acertei ${score} de 20 questões (${percent}% de acerto)! Bons estudos!`;
+            
+            const textarea = document.createElement("textarea");
+            textarea.value = textToCopy;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                btnShare.innerText = "Copiado para a área de transferência!";
+                setTimeout(() => {
+                    btnShare.innerText = "Copiar Resultado";
+                }, 2000);
+            } catch (err) {
+                console.error("Erro ao copiar.", err);
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
+</body>
+</html>
+
